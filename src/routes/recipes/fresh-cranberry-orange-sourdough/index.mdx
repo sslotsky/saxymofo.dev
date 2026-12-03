@@ -1,17 +1,44 @@
 ---
 title: Fresh Cranberry Orange Sourdough
-description: A 75%-hydration loaf pan sourdough sized for an 8.5 × 4.5 inch pan, with white whole wheat, fresh chopped cranberries, orange zest, and honey.
+description: Sourdough with fresh cranberries, orange and honey, with independent hydration and loaf-pan or Dutch-oven baking.
 tags: [bread, sourdough]
-yield: 1 loaf, 8.5 × 4.5 inch pan for the double-pan method
-baseVariationName: USA Pan Double-Pan
-variations:
-  - name: Dutch Oven
+yield: 1 loaf
+axes:
+  - id: bake
+    label: Bake Method
+    default: loaf-pans
+    legacyParam: v
+    options:
+      - slug: loaf-pans
+        label: USA Pan Double-Pan
+        legacy:
+          - base
+      - slug: dutch-oven
+        label: Dutch Oven
+        legacy:
+          - dutch-oven
+  - id: hydration
+    label: Hydration
+    default: "75"
+    options:
+      - slug: "67"
+        label: "67%"
+        params:
+          water: 236
+      - slug: "75"
+        label: "75%"
+        params:
+          water: 260
+      - slug: "80"
+        label: "80%"
+        params:
+          water: 285
 ingredients:
   - group: Dough
     items:
       - 300 g bread flour
       - 75 g white whole wheat flour
-      - 260 g warm water (80–85°F)
+      - "{water} g warm water (80–85°F)"
       - 75 g active sourdough starter (100% hydration)
       - 15 g fresh orange juice (from the zested orange)
       - 15 g warm honey
@@ -24,44 +51,61 @@ ingredients:
 
 ## Key Adjustments for Your Setup
 
-<Variation name="base">
+<When bake="loaf-pans">
 
-* **Per Loaf: 375 g Added Flour:** Sized specifically for an 8.5" × 4.5" pan (~820 g dough per loaf with inclusions) so the oven spring stays neatly inside the inverted top-pan dome.
+* **Per Loaf: 375 g Added Flour:** Sized specifically for an 8.5" × 4.5" pan (~820 g dough per loaf with inclusions at the 75 setting) so the oven spring stays neatly inside the inverted top-pan dome.
 
-</Variation>
+</When>
 
-* **Hydration & Flour:** Uses 20% white whole wheat (<Q>75 g</Q>) and <Q>300 g</Q> bread flour with <Q>260 g</Q> water and <Q>15 g</Q> orange juice (~73% liquid, or ~75% effective hydration with the honey and fresh cranberries).
+* **Hydration & Flour:** Uses 20% white whole wheat (<Q>75 g</Q>) and <Q>300 g</Q> bread flour with <Q param="water" unit="g" /> water and <Q>15 g</Q> orange juice. The 67 and 80 options use added water plus juice divided by base flour, excluding the starter. The 75 default preserves the original formula: about 73% water-plus-juice, formerly described as ~75% effective hydration. Honey and cranberry moisture vary, so these are handling guides rather than exact full-formula hydration.
+
+<When hydration="67">
+
+**67 handling:** Use firmer stretch-and-folds instead of coil folds if the dough is stiff, keeping the inclusions in the second round. Dust only the top when shaping so the tacky underside seals.
+
+</When>
+
+<When hydration="80">
+
+**80 handling:** Use wet hands and a gentle bench scraper; preserve the bubbles and avoid tearing the gluten. Add a fifth gentle coil-fold round after another 30 minutes if the dough still needs strength. Judge the bake by internal temperature, not just time.
+
+</When>
+
 * **Honey Incorporation:** Whisk the warmed honey directly into the warm water, orange juice, and starter during the initial mix so it dissolves completely without tearing early gluten strands.
 * **Coil-Fold Inclusions:** Fold the chopped cranberries and zest in during your second coil fold so they stay suspended without waterlogging the dough.
 
-<Variation name="base">
+<When bake="loaf-pans">
 
 ## Equipment
 
 An 8.5" × 4.5" aluminized steel loaf pan (such as a USA Pan), a second matching loaf pan to invert as a steam dome, a bench scraper, a bread lame, and parchment paper.
 
-</Variation>
+Use a separate pair of pans per loaf, or bake in successive batches.
 
-<Variation name="Dutch Oven">
+</When>
+
+<When bake="dutch-oven">
 
 ## Equipment
 
 A 6–7.5 qt Lodge Dutch oven with lid, a proofing basket (or a bowl lined with a rice-floured towel), a parchment sling, a bread lame, and a bench scraper.
 
-</Variation>
+Bake one loaf at a time, keeping the remaining shaped dough covered in the fridge.
+
+</When>
 
 ## Mix & Bulk Ferment
 
-1. **Dissolve & Mix:** Warm <Q>15 g</Q> honey for 5–10 seconds until runny. In your mixing bowl, whisk the warm honey, <Q>260 g</Q> warm water, <Q>15 g</Q> fresh orange juice, and <Q>75 g</Q> peaked starter until milky.
+1. **Dissolve & Mix:** Warm <Q>15 g</Q> honey for 5–10 seconds until runny. In your mixing bowl, whisk the warm honey, <Q param="water" unit="g" /> warm water, <Q>15 g</Q> fresh orange juice, and <Q>75 g</Q> peaked starter until milky.
 2. **Add Flour & Salt:** Add <Q>300 g</Q> bread flour, <Q>75 g</Q> white whole wheat flour, and <Q>8 g</Q> fine sea salt. Mix by hand until no dry flour remains. Cover and rest for 30 minutes.
 3. **Coil Fold 1:** With damp hands, perform your first set of 4 gentle coil folds (lifting from the center and tucking the ends underneath, rotating the bowl 90° each time). Cover and rest 30 minutes.
 4. **Coil Fold 2 (Add Inclusions):** Stretch the dough gently into a rectangle in the bowl or on a damp counter. Scatter two-thirds of the <Q>75 g</Q> roughly chopped fresh cranberries and the zest from <Q>1 medium orange</Q> over the surface, fold into thirds like a letter, scatter the remaining third on top, and tuck into a ball. Cover and rest 30 minutes.
 5. **Coil Folds 3 & 4:** Perform 1 to 2 more gentle coil folds spaced 30 minutes apart until the dough feels airy, cohesive, and holds a dome without cranberries poking through the surface.
 6. **Finish Bulk Rise:** Cover and let finish bulk fermenting at room temperature until risen by about 50–75% with visible bubbles along the sides and bottom (roughly 4 to 6 hours total from mixing; note that honey slightly accelerates fermentation).
 
-If making more than one loaf, divide the dough into equal pieces of about 820 g before shaping. Shape and proof each loaf separately; keep the per-loaf shaping dimensions, baking times and temperatures the same. Use a separate pair of pans per loaf, or bake one loaf at a time in the Dutch oven; bake in successive batches if needed.
+When scaling up, divide into equal portions before shaping, one for each loaf in the displayed yield. Shape and proof each separately, keeping per-loaf dimensions, times and temperatures fixed.
 
-<Variation name="base">
+<When bake="loaf-pans">
 
 ## Shape & Cold Proof
 
@@ -77,9 +121,9 @@ If making more than one loaf, divide the dough into equal pieces of about 820 g 
 4. **Uncovered Bake:** Carefully remove the top pan with oven mitts, drop the temperature to **425°F (220°C)**, and bake uncovered for **20 to 25 minutes** until deep golden brown (internal temp **205–210°F**). Because honey browns faster than plain dough, tent loosely with foil for the last 5–10 minutes if the crust darkens too quickly.
 5. **Cool Completely:** Transfer to a wire rack and wait at least **2 hours** before slicing so the warm cranberry juices set without making the crumb gummy.
 
-</Variation>
+</When>
 
-<Variation name="Dutch Oven">
+<When bake="dutch-oven">
 
 ## Shape & Cold Proof (Dutch Oven)
 
@@ -98,4 +142,4 @@ Because the large Lodge pot has a wide floor, the dough needs a tight outer skin
 4. **Uncovered Bake:** Remove the lid and bake at **450°F (230°C)** for **20–25 minutes**, until deep golden brown and **205–210°F** internally. Because honey browns faster than plain dough, tent loosely with foil for the last 5–10 minutes if the crust darkens too quickly.
 5. **Cool Completely:** Transfer to a wire rack and wait at least **2 hours** before slicing so the cranberry juices set without making the crumb gummy.
 
-</Variation>
+</When>
